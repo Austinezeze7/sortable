@@ -1,0 +1,180 @@
+:root {
+  --bg: #0f1115;
+  --surface: #1a1d24;
+  --border: #2a2e38;
+  --text: #e8e9ec;
+  --text-dim: #9aa0ac;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --row-hover: #21242c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 24px 32px 8px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+   text-align: center;
+   color: #1215cc;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+main {
+  padding: 16px 32px 48px;
+}
+
+/* ===== Controls row ===== */
+#controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#search-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#search-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  min-width: 240px;
+  font-size: 0.9rem;
+}
+
+select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* ===== Table ===== */
+#table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#hero-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+#hero-table thead {
+  background: var(--surface);
+}
+
+#hero-table th {
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+#hero-table th[data-sortable="false"] {
+  cursor: default;
+}
+
+#hero-table th.sorted-asc::after {
+  content: " ▲";
+  color: var(--accent);
+}
+
+#hero-table th.sorted-desc::after {
+  content: " ▼";
+  color: var(--accent);
+}
+
+#hero-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+#hero-table tbody tr:hover {
+  background: var(--row-hover);
+  cursor: pointer;
+}
+
+#hero-table img.hero-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  display: block;
+}
+
+.no-results td {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-dim);
+}
+
+/* ===== Pagination ===== */
+#pagination-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#pagination-controls button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#pagination-controls button:hover {
+  background: var(--accent-hover);
+}
+
+#pagination-controls button.active {
+  background: var(--accent);
+}
+
+/* ===== Detail modal (bonus) ===== */
+#detail-modal.hidden {
+  display: none;
+}
+
+#detail-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
