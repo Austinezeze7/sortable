@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sortable — Villain's Hero Database</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Villain's Hero Database</h1>
+    <p class="subtitle">Analyze. Categorize. Exploit.</p>
+  </header>
+
+  <main>
+
+    <!-- ===================== -->
+    <!-- Member 3: search.js hooks into #search-input and #search-field-select -->
+    <!-- ===================== -->
+    <div id="controls">
+      <div id="search-controls">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search heroes by name..."
+          autocomplete="off"
+        />
+        <!-- Bonus: field-specific search dropdown, owned by Member 3 -->
+        <select id="search-field-select">
+          <option value="name" selected>Name</option>
+        </select>
+      </div>
+
+      <!-- ===================== -->
+      <!-- Member 2: pagination.js hooks into #page-size-select -->
+      <!-- ===================== -->
+      <div id="pagination-size-controls">
+        <label for="page-size-select">Show:</label>
+        <select id="page-size-select">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="table-wrapper">
+      <table id="hero-table">
+        <thead>
+          <tr>
+            <th data-column="icon" data-sortable="false">Icon</th>
+            <th data-column="name">Name</th>
+            <th data-column="fullName">Full Name</th>
+            <th data-column="intelligence">Intelligence</th>
+            <th data-column="strength">Strength</th>
+            <th data-column="speed">Speed</th>
+            <th data-column="durability">Durability</th>
+            <th data-column="power">Power</th>
+            <th data-column="combat">Combat</th>
+            <th data-column="race">Race</th>
+            <th data-column="gender">Gender</th>
+            <th data-column="height">Height</th>
+            <th data-column="weight">Weight</th>
+            <th data-column="placeOfBirth">Place of Birth</th>
+            <th data-column="alignment">Alignment</th>
+          </tr>
+        </thead>
+        <tbody id="hero-table-body">
+          <!-- render.js fills this in -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===================== -->
+    <!-- Member 2: pagination.js renders prev/next/page-numbers here -->
+    <!-- ===================== -->
+    <div id="pagination-controls"></div>
+
+    <!-- ===================== -->
+    <!-- Member 3 (bonus): detail.js renders the hero detail modal here -->
+    <!-- ===================== -->
+    <div id="detail-modal" class="hidden"></div>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
